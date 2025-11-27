@@ -9,6 +9,7 @@ Uber Eatsから日本全国の飲食店舗情報を自動収集し、Google Plac
 - **Google Places API連携**: 電話番号・ウェブサイト・住所情報を自動補完
 - **チェーン店舗除外**: コンビニ・ファストフード・居酒屋チェーンなどを自動判定・除外
 - **多形式出力**: CSV（Excel互換）、JSON、SQLite、Markdownレポート
+- **Web UI**: 収集したデータをブラウザで閲覧・検索可能
 
 ## セットアップ
 
@@ -55,11 +56,27 @@ brew install chromedriver
 
 ## 使用方法
 
-### 基本的な実行
+### データ収集の実行
 
 ```bash
 python main.py
 ```
+
+### Web UIの起動
+
+```bash
+python app.py
+```
+
+ブラウザで `http://localhost:5000` にアクセスすると、収集した店舗データを閲覧できます。
+
+### Web UIの機能
+
+- **統計ダッシュボード**: 総店舗数、電話番号取得率、ウェブサイト取得率などを表示
+- **検索機能**: 店舗名・住所で検索
+- **フィルター機能**: 都市・カテゴリで絞り込み
+- **ページネーション**: 大量データも快適に閲覧
+- **店舗カード表示**: 各店舗の詳細情報をカード形式で表示
 
 ### 実行結果
 
@@ -68,7 +85,7 @@ python main.py
 - `restaurants.csv` - 営業向けリスト（Excel互換、BOM付きUTF-8）
 - `営業リスト.csv` - 社内営業資料向けCSV
 - `restaurants.json` - プログラム連携用JSON
-- `restaurants.db` - SQLiteデータベース
+- `restaurants.db` - SQLiteデータベース（Web UIで使用）
 - `report.md` - 実行レポート（照合率・コール数など）
 - `excluded_stores.json` - 除外されたチェーン店舗の記録
 - `all_stores_list.json` - 取得直後の全店舗ID一覧
@@ -83,6 +100,15 @@ python main.py
 - **その他**: スターバックス、ココス、ガスト、サイゼリヤなど
 
 除外リストは`config.py`の`CHAIN_STORE_PATTERNS`で管理されています。
+
+## APIエンドポイント
+
+Web UI用のREST APIエンドポイント:
+
+- `GET /api/stores` - 店舗データ一覧（検索・フィルター・ページネーション対応）
+- `GET /api/stats` - 統計情報
+- `GET /api/cities` - 都市リスト
+- `GET /api/categories` - カテゴリリスト
 
 ## コスト試算
 
@@ -100,16 +126,30 @@ python main.py
 
 ```
 .
-├── main.py              # メイン実行スクリプト
+├── main.py              # メイン実行スクリプト（データ収集）
+├── app.py               # Flask Webアプリケーション（Web UI）
 ├── config.py            # 設定ファイル
 ├── scraper.py           # Uber Eatsスクレイパー
 ├── places_api.py        # Google Places API連携
 ├── chain_detector.py    # チェーン店舗判定
 ├── data_normalizer.py   # データ正規化
 ├── output_writer.py     # 出力処理
+├── templates/
+│   └── dashboard.html   # Web UIテンプレート
+├── tests/               # テストファイル
 ├── requirements.txt     # 依存パッケージ
 ├── .env.example         # 環境変数テンプレート
 └── README.md            # このファイル
+```
+
+## テスト
+
+```bash
+# 全テストを実行
+python -m pytest tests/
+
+# 特定のテストを実行
+python -m pytest tests/test_chain_detector.py
 ```
 
 ## 注意事項
@@ -122,11 +162,12 @@ python main.py
 
 4. **データの正確性**: 取得したデータは必ず確認してください。店舗情報は変更される可能性があります。
 
+5. **Web UI**: 本番環境で使用する場合は、適切な認証・セキュリティ対策を実装してください。
+
 ## ライセンス
 
 このプロジェクトは内部使用を想定しています。
 
 ## 更新履歴
 
-- 2025-01-XX: 初版リリース（全国対応版）
-
+- 2025-01-XX: 初版リリース（全国対応版 + Web UI）
