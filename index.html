@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ロケットナウ パートナー収益化プログラム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", "Noto Sans JP", sans-serif;
+        background-color: #f8f9fa;
+      }
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 350px;
+        max-height: 400px;
+      }
+      @media (min-width: 768px) {
+        .chart-container {
+          height: 400px;
+        }
+      }
+      .tab-button {
+        transition: all 0.3s ease;
+      }
+      .tab-button.active {
+        background-color: #005bc5;
+        color: white;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+      .tab-button:not(.active) {
+        background-color: white;
+        color: #374151;
+      }
+      .scenario-button {
+        transition: all 0.3s ease;
+      }
+      .scenario-button.active {
+        background-color: #3895ff;
+        color: white;
+        font-weight: 700;
+      }
+      .scenario-button:not(.active) {
+        background-color: #e0e7ff;
+        color: #00449e;
+      }
+      .spinner {
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border-left-color: #005bc5;
+        animation: spin 1s ease infinite;
+        display: none;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased text-gray-800">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div class="container mx-auto px-4 py-4 max-w-6xl">
+        <div class="flex justify-between items-center mb-2">
+          <div class="flex items-center space-x-4">
+            <span id="partner-id-display" class="text-sm font-semibold text-gray-600"></span>
+          </div>
+          <button
+            id="btn-logout"
+            class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition text-sm"
+          >
+            ログアウト
+          </button>
+        </div>
+        <h1 class="text-3xl font-bold text-center" style="color: #00449e">
+          ロケットナウ パートナー収益化プログラム
+        </h1>
+        <p class="text-center text-lg text-gray-600 mt-1">
+          4ヶ月で「自走」する収益体制を構築
+        </p>
+      </div>
+    </header>
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+      <section
+        id="goal"
+        class="text-center mb-12 p-8 bg-gradient-to-r from-blue-700 to-blue-500 rounded-lg shadow-xl text-white"
+      >
+        <h2 class="text-4xl font-bold mb-4">最終目標（KGI）</h2>
+        <p class="text-6xl font-bold mb-3">¥1,500,000 / 月</p>
+        <p class="text-xl">4ヶ月目以降の安定フェーズでの収益目標</p>
+      </section>
+      <section id="process" class="mb-12">
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">
+          成功への5ステップ
+        </h2>
+        <div
+          class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-4"
+        >
+          <div
+            class="flex-1 text-center p-4 bg-white rounded-lg shadow-md w-full md:w-auto"
+          >
+            <span class="text-4xl">1️⃣</span>
+            <h3 class="text-xl font-semibold mt-2" style="color: #00449e">
+              契約プロセス
+            </h3>
+            <p class="text-gray-600 text-sm">NDA・基本契約</p>
+          </div>
+          <div class="text-2xl text-blue-400 hidden md:block">➔</div>
+          <div class="text-2xl text-blue-400 md:hidden">⬇️</div>
+          <div
+            class="flex-1 text-center p-4 bg-white rounded-lg shadow-md w-full md:w-auto"
+          >
+            <span class="text-4xl">2️⃣</span>
+            <h3 class="text-xl font-semibold mt-2" style="color: #00449e">
+              セットアップ
+            </h3>
+            <p class="text-gray-600 text-sm">アカウント・ツール提供</p>
+          </div>
+          <div class="text-2xl text-blue-400 hidden md:block">➔</div>
+          <div class="text-2xl text-blue-400 md:hidden">⬇️</div>
+          <div
+            class="flex-1 text-center p-4 bg-white rounded-lg shadow-md w-full md:w-auto"
+          >
+            <span class="text-4xl">3️⃣</span>
+            <h3 class="text-xl font-semibold mt-2" style="color: #00449e">
+              オンボーディング
+            </h3>
+            <p class="text-gray-600 text-sm">KICK OFF・研修</p>
+          </div>
+          <div class="text-2xl text-blue-400 hidden md:block">➔</div>
+          <div class="text-2xl text-blue-400 md:hidden">⬇️</div>
+          <div
+            class="flex-1 text-center p-4 bg-white rounded-lg shadow-md w-full md:w-auto"
+          >
+            <span class="text-4xl">4️⃣</span>
+            <h3 class="text-xl font-semibold mt-2" style="color: #00449e">
+              本格運用
+            </h3>
+            <p class="text-gray-600 text-sm">最適化・自走</p>
+          </div>
+          <div class="text-2xl text-blue-400 hidden md:block">➔</div>
+          <div class="text-2xl text-blue-400 md:hidden">⬇️</div>
+          <div
+            class="flex-1 text-center p-4 bg-white rounded-lg shadow-md w-full md:w-auto"
+          >
+            <span class="text-4xl">5️⃣</span>
+            <h3 class="text-xl font-semibold mt-2" style="color: #00449e">
+              サポート
+            </h3>
+            <p class="text-gray-600 text-sm">定例MTG・問合せ</p>
+          </div>
+        </div>
+      </section>
+      <section id="roadmap" class="mb-12">
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">
+          4ヶ月の収益化ロードマップ
+        </h2>
+        <div class="mb-6 bg-white p-4 rounded-lg shadow-inner">
+          <p
+            class="text-center font-semibold text-lg mb-3"
+            style="color: #00449e"
+          >
+            シミュレーションを選択:
+          </p>
+          <div class="flex justify-center rounded-lg overflow-hidden">
+            <button
+              id="btn-toss_up"
+              class="scenario-button w-1/2 p-3 text-lg scenario-button active"
+              data-scenario="toss_up"
+            >
+              トスアップのみ (単価 3万円)
+            </button>
+            <button
+              id="btn-self_close"
+              class="scenario-button w-1/2 p-3 text-lg"
+              data-scenario="self_close"
+            >
+              自社クローズのみ (単価 5万円)
+            </button>
+          </div>
+        </div>
+        <div class="mb-6">
+          <div class="flex flex-wrap justify-center gap-2">
+            <button
+              class="tab-button text-lg font-semibold py-3 px-6 rounded-full shadow active"
+              data-phase="month_1"
+            >
+              1ヶ月目: 導入
+            </button>
+            <button
+              class="tab-button text-lg font-semibold py-3 px-6 rounded-full shadow"
+              data-phase="month_2"
+            >
+              2ヶ月目: 最適化
+            </button>
+            <button
+              class="tab-button text-lg font-semibold py-3 px-6 rounded-full shadow"
+              data-phase="month_3"
+            >
+              3ヶ月目: 定着
+            </button>
+            <button
+              class="tab-button text-lg font-semibold py-3 px-6 rounded-full shadow"
+              data-phase="month_4"
+            >
+              4ヶ月目: 安定
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+          <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-blue-600">
+            <h4 class="text-lg font-semibold text-gray-500 mb-2">月間収益 (KGI)</h4>
+            <p id="kgi-value" class="text-5xl font-bold" style="color: #005bc5">
+              ¥540,000
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-blue-400">
+            <h4 class="text-lg font-semibold text-gray-500 mb-2">目標 契約率</h4>
+            <p id="rate-value" class="text-5xl font-bold" style="color: #0070f0">
+              30%
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-blue-300">
+            <h4 class="text-lg font-semibold text-gray-500 mb-2">
+              目標 成約件数/月
+            </h4>
+            <p id="count-value" class="text-5xl font-bold" style="color: #3895ff">
+              23件
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="kpi-deep-dive" class="mb-12 bg-white p-6 rounded-lg shadow-xl">
+        <h2 class="text-3xl font-bold text-center mb-2 text-gray-800">
+          KPI詳細分析
+        </h2>
+        <p id="kpi-title" class="text-center text-xl text-gray-600 mb-6">
+          1ヶ月目: 導入フェーズ (トスアップのみ)
+        </p>
+        <div class="chart-container">
+          <canvas id="kpiChart"></canvas>
+        </div>
+      </section>
+      <section
+        id="ai-strategy"
+        class="mb-12 bg-blue-50 p-6 rounded-lg shadow-xl border-t-4 border-blue-700"
+      >
+        <h2 class="text-3xl font-bold text-center mb-2 text-gray-800">
+          ✨ AI戦略アドバイス ✨
+        </h2>
+        <p class="text-center text-lg text-gray-600 mb-6">
+          現在のフェーズと目標KPIに基づき、AIが最新の市場動向を踏まえた具体的な訪問販売戦略を提案します。
+        </p>
+        <div class="flex justify-center mb-6">
+          <button
+            id="btn-get-advice"
+            class="py-3 px-8 bg-blue-700 text-white font-bold rounded-lg shadow-lg hover:bg-blue-800 transition duration-300 flex items-center space-x-2"
+          >
+            <span id="advice-text">戦略アドバイスを生成</span>
+            <div
+              id="advice-spinner"
+              class="spinner ml-2"
+              style="display: none"
+            ></div>
+          </button>
+        </div>
+        <div
+          id="advice-output"
+          class="p-4 bg-white rounded-lg shadow-md border border-gray-200 min-h-[150px]"
+        >
+          <p
+            id="advice-placeholder"
+            class="text-gray-500 italic text-center pt-4"
+          >
+            戦略アドバイスボタンをクリックすると、ここに最新の戦略が表示されます。
+          </p>
+        </div>
+        <div id="advice-sources" class="text-sm mt-4 text-gray-600"></div>
+        
+        <!-- タグ付け機能 -->
+        <div id="tag-section" class="mt-6 p-4 bg-white rounded-lg shadow-md border border-gray-200" style="display: none;">
+          <h3 class="text-lg font-semibold mb-3 text-gray-800">タグを追加</h3>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <input
+              type="text"
+              id="tag-input"
+              placeholder="タグを入力（例: 初回訪問, クロージング, フォローアップ）"
+              class="flex-1 min-w-[200px] px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <button
+              id="btn-add-tag"
+              class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+            >
+              追加
+            </button>
+          </div>
+          <div id="tag-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 保存ボタン -->
+        <div id="save-section" class="mt-4 text-center" style="display: none;">
+          <button
+            id="btn-save-advice"
+            class="px-6 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition shadow-md"
+          >
+            💾 この戦略を保存
+          </button>
+        </div>
+      </section>
+
+      <!-- 過去の戦略一覧・レコメンドセクション -->
+      <section id="strategy-history" class="mb-12 bg-gradient-to-br from-purple-50 to-blue-50 p-6 rounded-lg shadow-xl border-t-4 border-purple-600">
+        <h2 class="text-3xl font-bold text-center mb-2 text-gray-800">
+          📚 保存された戦略 & レコメンド
+        </h2>
+        <p class="text-center text-lg text-gray-600 mb-6">
+          過去に保存した戦略を確認したり、現在のフェーズに基づいたおすすめ戦略を表示します。
+        </p>
+
+        <!-- フィルター -->
+        <div class="mb-6 bg-white p-4 rounded-lg shadow-md">
+          <div class="flex flex-wrap gap-4 items-center">
+            <div class="flex-1 min-w-[200px]">
+              <label class="block text-sm font-semibold mb-2 text-gray-700">タグでフィルター:</label>
+              <input
+                type="text"
+                id="filter-tags"
+                placeholder="タグを入力して検索"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+              />
+            </div>
+            <div class="flex-1 min-w-[200px]">
+              <label class="block text-sm font-semibold mb-2 text-gray-700">フェーズでフィルター:</label>
+              <select
+                id="filter-phase"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+              >
+                <option value="">すべて</option>
+                <option value="month_1">1ヶ月目: 導入</option>
+                <option value="month_2">2ヶ月目: 最適化</option>
+                <option value="month_3">3ヶ月目: 定着</option>
+                <option value="month_4">4ヶ月目: 安定</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button
+                id="btn-clear-filter"
+                class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition"
+              >
+                フィルター解除
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- レコメンドセクション -->
+        <div id="recommendations" class="mb-6">
+          <h3 class="text-xl font-semibold mb-3 text-gray-800">🎯 おすすめ戦略（現在のフェーズに基づく）</h3>
+          <div id="recommendations-list" class="space-y-3"></div>
+        </div>
+
+        <!-- 保存された戦略一覧 -->
+        <div id="saved-strategies">
+          <h3 class="text-xl font-semibold mb-3 text-gray-800">📋 保存された戦略一覧</h3>
+          <div id="strategies-list" class="space-y-3"></div>
+          <p id="no-strategies" class="text-center text-gray-500 italic py-4">
+            まだ保存された戦略がありません。戦略を生成して保存してください。
+          </p>
+        </div>
+      </section>
+      <!-- 日報入力セクション -->
+      <section id="daily-report" class="mb-12 bg-gradient-to-br from-green-50 to-blue-50 p-6 rounded-lg shadow-xl border-t-4 border-green-600">
+        <h2 class="text-3xl font-bold text-center mb-2 text-gray-800">
+          📊 日報入力
+        </h2>
+        <p class="text-center text-lg text-gray-600 mb-6">
+          日々の実績を入力し、目標との進捗を確認できます
+        </p>
+        
+        <form id="daily-report-form" class="bg-white p-6 rounded-lg shadow-md mb-6">
+          <div class="mb-4">
+            <label for="report-date" class="block text-sm font-semibold mb-2 text-gray-700">
+              日付
+            </label>
+            <input
+              type="date"
+              id="report-date"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="report-visits" class="block text-sm font-semibold mb-2 text-gray-700">
+                訪問店舗数
+              </label>
+              <input
+                type="number"
+                id="report-visits"
+                min="0"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            </div>
+            <div>
+              <label for="report-contacts" class="block text-sm font-semibold mb-2 text-gray-700">
+                キーマン接触数
+              </label>
+              <input
+                type="number"
+                id="report-contacts"
+                min="0"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            </div>
+            <div>
+              <label for="report-toss" class="block text-sm font-semibold mb-2 text-gray-700">
+                獲得トス数
+              </label>
+              <input
+                type="number"
+                id="report-toss"
+                min="0"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            </div>
+            <div>
+              <label for="report-negotiations" class="block text-sm font-semibold mb-2 text-gray-700">
+                商談進捗数
+              </label>
+              <input
+                type="number"
+                id="report-negotiations"
+                min="0"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            </div>
+            <div>
+              <label for="report-contracts" class="block text-sm font-semibold mb-2 text-gray-700">
+                成約件数
+              </label>
+              <input
+                type="number"
+                id="report-contracts"
+                min="0"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            </div>
+            <div>
+              <label for="report-revenue" class="block text-sm font-semibold mb-2 text-gray-700">
+                収益（円）
+              </label>
+              <input
+                type="number"
+                id="report-revenue"
+                min="0"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <label for="report-memo" class="block text-sm font-semibold mb-2 text-gray-700">
+              メモ・備考
+            </label>
+            <textarea
+              id="report-memo"
+              rows="3"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              placeholder="特記事項があれば記入してください"
+            ></textarea>
+          </div>
+          
+          <button
+            type="submit"
+            class="w-full py-3 bg-green-600 text-white font-bold rounded-lg shadow-lg hover:bg-green-700 transition"
+          >
+            💾 日報を保存
+          </button>
+        </form>
+        
+        <!-- 進捗表示 -->
+        <div id="progress-section" class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-4 text-gray-800">📈 今月の進捗状況</h3>
+          <div id="progress-stats" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- 進捗データが動的に表示されます -->
+          </div>
+        </div>
+      </section>
+
+      <section id="support" class="bg-gray-100 p-8 rounded-lg shadow-inner">
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">
+          万全のサポート体制
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+          <div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #00449e">
+              📈 定例報告・戦略
+            </h3>
+            <p class="text-lg">
+              週1回のKPIレビューと成功事例の共有、戦略ミーティングを実施します。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #00449e">
+              🧑‍🏫 個別サポート
+            </h3>
+            <p class="text-lg">
+              データ分析に基づき、契約率の低い要因を特定し、個別の改善指導を提供します。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #00449e">
+              📞 問合せ窓口
+            </h3>
+            <p class="text-lg">
+              営業、システム、経理に関する専門のサポート窓口を設置し、迅速に対応します。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="text-center p-6 mt-8 bg-white border-t">
+      <p class="text-gray-600">© ロケットナウ パートナーシッププログラム</p>
+    </footer>
+    <script>
+      // パートナーID管理
+      let currentPartnerId = null;
+      
+      // ログイン確認
+      function checkLogin() {
+        currentPartnerId = sessionStorage.getItem("currentPartnerId");
+        if (!currentPartnerId) {
+          window.location.href = "login.html";
+          return false;
+        }
+        document.getElementById("partner-id-display").textContent = `パートナーID: ${currentPartnerId}`;
+        return true;
+      }
+      
+      // ログアウト
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        sessionStorage.removeItem("currentPartnerId");
+        sessionStorage.removeItem("isAdmin");
+        window.location.href = "login.html";
+      });
+      
+      // パートナーIDベースのlocalStorageキー生成
+      function getStorageKey(key) {
+        return `partner_${currentPartnerId}_${key}`;
+      }
+      
+      const API_KEY = "AIzaSyDgT25o-UtghcuUQl1zVLjSsQMTW-7kj2M";
+      const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${API_KEY}`;
+      const kpiData = {
+        toss_up: {
+          month_1: {
+            kgi: "¥540,000",
+            rate: "30%",
+            count: "23件",
+            title: "1ヶ月目: 導入フェーズ (トスアップのみ)",
+            labels: ["訪問店舗数", "キーマン接触数", "獲得トス数", "商談進捗数", "成約件数"],
+            data: [380, 237, 95, 76, 23],
+          },
+          month_2: {
+            kgi: "¥760,000",
+            rate: "38%",
+            count: "28件",
+            title: "2ヶ月目: 最適化フェーズ (トスアップのみ)",
+            labels: ["訪問店舗数", "キーマン接触数", "獲得トス数", "商談進捗数", "成約件数"],
+            data: [280, 162, 73, 62, 28],
+          },
+          month_3: {
+            kgi: "¥1,000,000",
+            rate: "46%",
+            count: "25件",
+            title: "3ヶ月目: 定着フェーズ (トスアップのみ)",
+            labels: ["訪問店舗数", "キーマン接触数", "獲得トス数", "商談進捗数", "成約件数"],
+            data: [200, 120, 60, 54, 25],
+          },
+          month_4: {
+            kgi: "¥1,500,000",
+            rate: "46%",
+            count: "50件",
+            title: "4ヶ月目: 安定フェーズ (トスアップのみ)",
+            labels: ["訪問店舗数", "キーマン接触数", "獲得トス数", "商談進捗数", "成約件数"],
+            data: [330, 200, 108, 97, 50],
+          },
+        },
+        self_close: {
+          month_1: {
+            kgi: "¥900,000",
+            rate: "30%",
+            count: "18件",
+            title: "1ヶ月目: 導入フェーズ (自社クローズのみ)",
+            labels: ["訪問店舗数", "キーマン接触数", "獲得トス数", "商談進捗数", "成約件数"],
+            data: [300, 188, 75, 60, 18],
+          },
+          month_2: {
+            kgi: "¥1,270,000",
+            rate: "38%",
+            count: "17件",
+            title: "2ヶ月目: 最適化フェーズ (自社クローズのみ)",
+            labels: ["訪問店舗数", "キーマン接触数", "獲得トス数", "商談進捗数", "成約件数"],
+            data: [200, 116, 52, 44, 17],
+          },
+          month_3: {
+            kgi: "¥1,650,000",
+            rate: "46%",
+            count: "16件",
+            title: "3ヶ月目: 定着フェーズ (自社クローズのみ)",
+            labels: ["訪問店舗数", "キーマン接触数", "獲得トス数", "商談進捗数", "成約件数"],
+            data: [130, 78, 39, 35, 16],
+          },
+          month_4: {
+            kgi: "¥1,500,000",
+            rate: "46%",
+            count: "30件",
+            title: "4ヶ月目: 安定フェーズ (自社クローズのみ)",
+            labels: ["訪問店舗数", "キーマン接触数", "獲得トス数", "商談進捗数", "成約件数"],
+            data: [130, 80, 43, 39, 30],
+          },
+        },
+      };
+      let currentScenario = "toss_up";
+      let currentPhase = "month_1";
+      let kpiChart;
+      const kgiValue = document.getElementById("kgi-value");
+      const rateValue = document.getElementById("rate-value");
+      const countValue = document.getElementById("count-value");
+      const kpiTitle = document.getElementById("kpi-title");
+      const scenarioButtons = document.querySelectorAll(".scenario-button");
+      const phaseButtons = document.querySelectorAll(".tab-button");
+      const btnGetAdvice = document.getElementById("btn-get-advice");
+      const adviceOutput = document.getElementById("advice-output");
+      const adviceSpinner = document.getElementById("advice-spinner");
+      const adviceText = document.getElementById("advice-text");
+      const adviceSources = document.getElementById("advice-sources");
+      function initializeChart() {
+        const ctx = document.getElementById("kpiChart").getContext("2d");
+        kpiChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: kpiData[currentScenario][currentPhase].labels,
+            datasets: [
+              {
+                label: "月間行動目標（件数）",
+                data: kpiData[currentScenario][currentPhase].data,
+                backgroundColor: [
+                  "rgba(112, 184, 255, 0.6)",
+                  "rgba(56, 149, 255, 0.6)",
+                  "rgba(0, 112, 240, 0.6)",
+                  "rgba(0, 91, 197, 0.6)",
+                  "rgba(0, 68, 158, 0.8)",
+                ],
+                borderColor: ["#70b8ff", "#3895ff", "#0070f0", "#005bc5", "#00449e"],
+                borderWidth: 1,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: "y",
+            scales: {
+              x: {
+                beginAtZero: true,
+                grid: { display: true, color: "#e5e7eb" },
+                ticks: { color: "#4b5563" },
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: "#1f2937", font: { weight: "600" } },
+              },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: "#00449e",
+                titleFont: { size: 16 },
+                bodyFont: { size: 14 },
+                callbacks: {
+                  title: function (tooltipItems) {
+                    const item = tooltipItems[0];
+                    const label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(" ") : label;
+                  },
+                },
+              },
+            },
+          },
+        });
+      }
+      function updateUI() {
+        const data = kpiData[currentScenario][currentPhase];
+        kgiValue.textContent = data.kgi;
+        rateValue.textContent = data.rate;
+        countValue.textContent = data.count;
+        kpiTitle.textContent = data.title;
+        if (kpiChart) {
+          kpiChart.data.labels = data.labels;
+          kpiChart.data.datasets[0].data = data.data;
+          kpiChart.update();
+        }
+        adviceOutput.innerHTML =
+          '<p id="advice-placeholder" class="text-gray-500 italic text-center pt-4">戦略アドバイスボタンをクリックすると、ここに最新の戦略が表示されます。</p>';
+        adviceSources.innerHTML = "";
+        // タグセクションと保存ボタンを非表示
+        document.getElementById("tag-section").style.display = "none";
+        document.getElementById("save-section").style.display = "none";
+        currentAdviceData = null;
+        currentTags = [];
+      }
+      async function fetchGeminiAdvice(scenario, phase, maxRetries = 5) {
+        const data = kpiData[scenario][phase];
+        const phaseName = document.querySelector(
+          `.tab-button[data-phase="${phase}"]`
+        ).textContent;
+        const scenarioName = document.querySelector(
+          `.scenario-button[data-scenario="${scenario}"]`
+        ).textContent;
+        const userQuery = `現在のフェーズ: ${phaseName} (${scenarioName})。目標KGI: ${data.kgi}、目標契約率: ${data.rate}。月間訪問店舗数: ${data.data[0]}、月間成約件数: ${data.count}。このフェーズで、訪問販売のKPIを達成するための、最新の市場動向を踏まえた具体的な営業戦略と行動指針を教えてください。`;
+        const systemPrompt =
+          "あなたは世界クラスの訪問販売コンサルタントです。提供されたフェーズの目標契約率を達成するために、ターゲット顧客の心理を踏まえた具体的かつ実践的な営業戦略を、箇条書きで3点提案してください。提案は日本語で行い、プロフェッショナルで信頼できるトーンを維持してください。";
+        const payload = {
+          contents: [{ role: "user", parts: [{ text: userQuery }] }],
+          systemInstruction: { role: "system", parts: [{ text: systemPrompt }] },
+        };
+        for (let attempt = 0; attempt < maxRetries; attempt++) {
+          try {
+            const response = await fetch(API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            if (!response.ok) {
+              if (response.status === 429 && attempt < maxRetries - 1) {
+                const delay = Math.pow(2, attempt) * 1000 + Math.random() * 1000;
+                await new Promise((resolve) => setTimeout(resolve, delay));
+                continue;
+              }
+              throw new Error(`API error: ${response.statusText}`);
+            }
+            const result = await response.json();
+            const candidate = result.candidates?.[0];
+            if (candidate && candidate.content?.parts?.[0]?.text) {
+              const text = candidate.content.parts[0].text;
+              let sources = [];
+              const groundingMetadata = candidate.groundingMetadata;
+              if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                sources = groundingMetadata.groundingAttributions
+                  .map((attribution) => ({
+                    uri: attribution.web?.uri,
+                    title: attribution.web?.title,
+                  }))
+                  .filter((source) => source.uri && source.title)
+                  .slice(0, 3);
+              }
+              return { text, sources };
+            } else {
+              throw new Error("Invalid response format or missing content.");
+            }
+          } catch (error) {
+            if (attempt === maxRetries - 1) {
+              console.error("Gemini API call failed after multiple retries:", error);
+              return {
+                text: "戦略の取得中にエラーが発生しました。時間を置いて再度お試しください。",
+                sources: [],
+              };
+            }
+          }
+        }
+        return {
+          text: "戦略の取得中にエラーが発生しました。時間を置いて再度お試しください。",
+          sources: [],
+        };
+      }
+      async function handleAdviceClick() {
+        adviceSpinner.style.display = "block";
+        adviceText.textContent = "戦略を分析中...";
+        btnGetAdvice.disabled = true;
+        adviceOutput.innerHTML =
+          '<p class="text-center text-blue-500 pt-4">AIが最新の市場データを参照し、戦略を構築しています...</p>';
+        adviceSources.innerHTML = "";
+        const { text, sources } = await fetchGeminiAdvice(
+          currentScenario,
+          currentPhase
+        );
+        adviceSpinner.style.display = "none";
+        adviceText.textContent = "戦略アドバイスを生成";
+        btnGetAdvice.disabled = false;
+        if (text) {
+          const formattedText = text
+            .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\n\n/g, "<br><br>")
+            .replace(/\n/g, "<br>")
+            .replace(/-\s*(.*?)/g, "<li>$1</li>")
+            .replace(/<br><li>/g, "<ul><li>")
+            .replace(/<\/li><br>/g, "</li></ul>");
+          adviceOutput.innerHTML = formattedText;
+          if (sources.length > 0) {
+            const sourceHtml = sources
+              .map(
+                (s, index) =>
+                  `<a href="${s.uri}" target="_blank" class="text-blue-600 hover:text-blue-800 underline block" title="${s.title}">[出典 ${
+                    index + 1
+                  }]: ${s.title}</a>`
+              )
+              .join("");
+            adviceSources.innerHTML = `<h4 class="font-semibold mt-2">情報ソース:</h4>${sourceHtml}`;
+          }
+          // タグ付けセクションと保存ボタンを表示
+          document.getElementById("tag-section").style.display = "block";
+          document.getElementById("save-section").style.display = "block";
+          currentAdviceData = { text, sources, scenario: currentScenario, phase: currentPhase };
+          currentTags = [];
+          updateTagDisplay();
+        }
+      }
+
+      // 戦略データ管理
+      let currentAdviceData = null;
+      let currentTags = [];
+
+      // localStorageから戦略を取得（パートナーID毎）
+      function getSavedStrategies() {
+        const saved = localStorage.getItem(getStorageKey("savedStrategies"));
+        return saved ? JSON.parse(saved) : [];
+      }
+
+      // 戦略をlocalStorageに保存（パートナーID毎）
+      function saveStrategy() {
+        if (!currentAdviceData) return;
+        const strategies = getSavedStrategies();
+        const newStrategy = {
+          id: Date.now().toString(),
+          text: currentAdviceData.text,
+          sources: currentAdviceData.sources,
+          scenario: currentAdviceData.scenario,
+          phase: currentAdviceData.phase,
+          tags: currentTags,
+          createdAt: new Date().toISOString(),
+        };
+        strategies.unshift(newStrategy);
+        localStorage.setItem(getStorageKey("savedStrategies"), JSON.stringify(strategies));
+        alert("戦略を保存しました！");
+        displayStrategies();
+        displayRecommendations();
+      }
+
+      // タグ表示を更新
+      function updateTagDisplay() {
+        const tagList = document.getElementById("tag-list");
+        tagList.innerHTML = currentTags
+          .map(
+            (tag, index) => `
+            <span class="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
+              ${tag}
+              <button onclick="removeTag(${index})" class="ml-2 text-blue-600 hover:text-blue-800">×</button>
+            </span>
+          `
+          )
+          .join("");
+      }
+
+      // タグを削除
+      window.removeTag = function (index) {
+        currentTags.splice(index, 1);
+        updateTagDisplay();
+      };
+
+      // タグを追加
+      function addTag() {
+        const tagInput = document.getElementById("tag-input");
+        const tag = tagInput.value.trim();
+        if (tag && !currentTags.includes(tag)) {
+          currentTags.push(tag);
+          tagInput.value = "";
+          updateTagDisplay();
+        }
+      }
+
+      // 戦略一覧を表示
+      function displayStrategies(filterTag = "", filterPhase = "") {
+        const strategies = getSavedStrategies();
+        const strategiesList = document.getElementById("strategies-list");
+        const noStrategies = document.getElementById("no-strategies");
+
+        let filtered = strategies;
+        if (filterTag) {
+          filtered = filtered.filter((s) =>
+            s.tags.some((tag) => tag.toLowerCase().includes(filterTag.toLowerCase()))
+          );
+        }
+        if (filterPhase) {
+          filtered = filtered.filter((s) => s.phase === filterPhase);
+        }
+
+        if (filtered.length === 0) {
+          strategiesList.innerHTML = "";
+          noStrategies.style.display = "block";
+          return;
+        }
+
+        noStrategies.style.display = "none";
+        strategiesList.innerHTML = filtered
+          .map((strategy) => {
+            const phaseName = document.querySelector(
+              `.tab-button[data-phase="${strategy.phase}"]`
+            )?.textContent || strategy.phase;
+            const scenarioName = document.querySelector(
+              `.scenario-button[data-scenario="${strategy.scenario}"]`
+            )?.textContent || strategy.scenario;
+            const date = new Date(strategy.createdAt).toLocaleString("ja-JP");
+            const formattedText = strategy.text
+              .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+              .replace(/\n\n/g, "<br><br>")
+              .replace(/\n/g, "<br>");
+            return `
+              <div class="bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <span class="text-sm font-semibold text-gray-600">${phaseName}</span>
+                    <span class="text-sm text-gray-500 ml-2">${scenarioName}</span>
+                  </div>
+                  <span class="text-xs text-gray-400">${date}</span>
+                </div>
+                <div class="mb-3 text-gray-700">${formattedText}</div>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  ${strategy.tags
+                    .map(
+                      (tag) =>
+                        `<span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">${tag}</span>`
+                    )
+                    .join("")}
+                </div>
+                <button
+                  onclick="deleteStrategy('${strategy.id}')"
+                  class="text-xs text-red-600 hover:text-red-800"
+                >
+                  削除
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // 戦略を削除
+      window.deleteStrategy = function (id) {
+        if (confirm("この戦略を削除しますか？")) {
+          const strategies = getSavedStrategies();
+          const filtered = strategies.filter((s) => s.id !== id);
+          localStorage.setItem(getStorageKey("savedStrategies"), JSON.stringify(filtered));
+          displayStrategies();
+          displayRecommendations();
+        }
+      };
+      
+      // 日報データ管理
+      function getDailyReports() {
+        const saved = localStorage.getItem(getStorageKey("dailyReports"));
+        return saved ? JSON.parse(saved) : [];
+      }
+      
+      function saveDailyReport(report) {
+        const reports = getDailyReports();
+        // 同じ日付のレポートが既にある場合は更新
+        const existingIndex = reports.findIndex(r => r.date === report.date);
+        if (existingIndex >= 0) {
+          reports[existingIndex] = report;
+        } else {
+          reports.push(report);
+        }
+        localStorage.setItem(getStorageKey("dailyReports"), JSON.stringify(reports));
+        updateProgressDisplay();
+      }
+      
+      // 進捗表示を更新
+      function updateProgressDisplay() {
+        const reports = getDailyReports();
+        const now = new Date();
+        const currentMonth = now.getMonth();
+        const currentYear = now.getFullYear();
+        
+        // 今月のレポートをフィルター
+        const monthlyReports = reports.filter(r => {
+          const reportDate = new Date(r.date);
+          return reportDate.getMonth() === currentMonth && reportDate.getFullYear() === currentYear;
+        });
+        
+        // 今月の合計を計算
+        const totals = monthlyReports.reduce((acc, r) => {
+          acc.visits += parseInt(r.visits) || 0;
+          acc.contacts += parseInt(r.contacts) || 0;
+          acc.toss += parseInt(r.toss) || 0;
+          acc.negotiations += parseInt(r.negotiations) || 0;
+          acc.contracts += parseInt(r.contracts) || 0;
+          acc.revenue += parseInt(r.revenue) || 0;
+          return acc;
+        }, { visits: 0, contacts: 0, toss: 0, negotiations: 0, contracts: 0, revenue: 0 });
+        
+        // 目標値を取得
+        const targetData = kpiData[currentScenario][currentPhase];
+        const targetVisits = targetData.data[0];
+        const targetContacts = targetData.data[1];
+        const targetToss = targetData.data[2];
+        const targetNegotiations = targetData.data[3];
+        const targetContracts = parseInt(targetData.count.replace("件", ""));
+        
+        // 進捗率を計算
+        const progressVisits = Math.min(100, (totals.visits / targetVisits) * 100);
+        const progressContacts = Math.min(100, (totals.contacts / targetContacts) * 100);
+        const progressToss = Math.min(100, (totals.toss / targetToss) * 100);
+        const progressNegotiations = Math.min(100, (totals.negotiations / targetNegotiations) * 100);
+        const progressContracts = Math.min(100, (totals.contracts / targetContracts) * 100);
+        
+        const progressHtml = `
+          <div class="text-center">
+            <h4 class="font-semibold text-gray-600 mb-2">訪問店舗数</h4>
+            <p class="text-2xl font-bold ${progressVisits >= 100 ? 'text-green-600' : 'text-blue-600'}">${totals.visits} / ${targetVisits}</p>
+            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div class="bg-blue-600 h-2 rounded-full" style="width: ${progressVisits}%"></div>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">${progressVisits.toFixed(1)}%</p>
+          </div>
+          <div class="text-center">
+            <h4 class="font-semibold text-gray-600 mb-2">キーマン接触数</h4>
+            <p class="text-2xl font-bold ${progressContacts >= 100 ? 'text-green-600' : 'text-blue-600'}">${totals.contacts} / ${targetContacts}</p>
+            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div class="bg-blue-600 h-2 rounded-full" style="width: ${progressContacts}%"></div>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">${progressContacts.toFixed(1)}%</p>
+          </div>
+          <div class="text-center">
+            <h4 class="font-semibold text-gray-600 mb-2">成約件数</h4>
+            <p class="text-2xl font-bold ${progressContracts >= 100 ? 'text-green-600' : 'text-blue-600'}">${totals.contracts} / ${targetContracts}</p>
+            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div class="bg-blue-600 h-2 rounded-full" style="width: ${progressContracts}%"></div>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">${progressContracts.toFixed(1)}%</p>
+          </div>
+        `;
+        
+        document.getElementById("progress-stats").innerHTML = progressHtml;
+      }
+
+      // レコメンドを表示
+      function displayRecommendations() {
+        const strategies = getSavedStrategies();
+        const recommendationsList = document.getElementById("recommendations-list");
+
+        // 現在のフェーズとシナリオに基づいてレコメンド
+        const recommended = strategies
+          .filter((s) => s.phase === currentPhase || s.scenario === currentScenario)
+          .slice(0, 3);
+
+        if (recommended.length === 0) {
+          recommendationsList.innerHTML =
+            '<p class="text-gray-500 italic text-center py-4">現在のフェーズに基づくおすすめ戦略はありません。</p>';
+          return;
+        }
+
+        recommendationsList.innerHTML = recommended
+          .map((strategy) => {
+            const phaseName = document.querySelector(
+              `.tab-button[data-phase="${strategy.phase}"]`
+            )?.textContent || strategy.phase;
+            const scenarioName = document.querySelector(
+              `.scenario-button[data-scenario="${strategy.scenario}"]`
+            )?.textContent || strategy.scenario;
+            const formattedText = strategy.text
+              .substring(0, 200)
+              .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") + "...";
+            return `
+              <div class="bg-white p-4 rounded-lg shadow-md border-2 border-purple-300">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <span class="text-sm font-semibold text-purple-700">${phaseName}</span>
+                    <span class="text-sm text-gray-500 ml-2">${scenarioName}</span>
+                  </div>
+                  <span class="text-xs px-2 py-1 bg-purple-100 text-purple-700 rounded">おすすめ</span>
+                </div>
+                <div class="mb-2 text-gray-700">${formattedText}</div>
+                <div class="flex flex-wrap gap-2">
+                  ${strategy.tags
+                    .slice(0, 3)
+                    .map(
+                      (tag) =>
+                        `<span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">${tag}</span>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        // ログイン確認
+        if (!checkLogin()) return;
+        
+        // 日付入力欄に今日の日付を設定
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById("report-date").value = today;
+        
+        // 日報フォームのイベント
+        document.getElementById("daily-report-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const report = {
+            date: document.getElementById("report-date").value,
+            visits: document.getElementById("report-visits").value,
+            contacts: document.getElementById("report-contacts").value,
+            toss: document.getElementById("report-toss").value,
+            negotiations: document.getElementById("report-negotiations").value,
+            contracts: document.getElementById("report-contracts").value,
+            revenue: document.getElementById("report-revenue").value,
+            memo: document.getElementById("report-memo").value,
+            createdAt: new Date().toISOString(),
+          };
+          saveDailyReport(report);
+          alert("日報を保存しました！");
+          // フォームをリセット（日付は今日のまま）
+          document.getElementById("report-visits").value = "";
+          document.getElementById("report-contacts").value = "";
+          document.getElementById("report-toss").value = "";
+          document.getElementById("report-negotiations").value = "";
+          document.getElementById("report-contracts").value = "";
+          document.getElementById("report-revenue").value = "";
+          document.getElementById("report-memo").value = "";
+        });
+        
+        initializeChart();
+        updateUI();
+        updateProgressDisplay();
+        scenarioButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            scenarioButtons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+            currentScenario = button.dataset.scenario;
+            updateUI();
+            displayRecommendations();
+            updateProgressDisplay();
+          });
+        });
+        phaseButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            phaseButtons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+            currentPhase = button.dataset.phase;
+            updateUI();
+            displayRecommendations();
+            updateProgressDisplay();
+          });
+        });
+        btnGetAdvice.addEventListener("click", handleAdviceClick);
+
+        // タグ付け機能
+        document.getElementById("btn-add-tag").addEventListener("click", addTag);
+        document.getElementById("tag-input").addEventListener("keypress", (e) => {
+          if (e.key === "Enter") addTag();
+        });
+
+        // 保存機能
+        document.getElementById("btn-save-advice").addEventListener("click", saveStrategy);
+
+        // フィルター機能
+        document.getElementById("filter-tags").addEventListener("input", (e) => {
+          const tagFilter = e.target.value;
+          const phaseFilter = document.getElementById("filter-phase").value;
+          displayStrategies(tagFilter, phaseFilter);
+        });
+        document.getElementById("filter-phase").addEventListener("change", (e) => {
+          const phaseFilter = e.target.value;
+          const tagFilter = document.getElementById("filter-tags").value;
+          displayStrategies(tagFilter, phaseFilter);
+        });
+        document.getElementById("btn-clear-filter").addEventListener("click", () => {
+          document.getElementById("filter-tags").value = "";
+          document.getElementById("filter-phase").value = "";
+          displayStrategies();
+        });
+
+        // 初期表示
+        displayStrategies();
+        displayRecommendations();
+      });
+    </script>
+  </body>
+</html>
+

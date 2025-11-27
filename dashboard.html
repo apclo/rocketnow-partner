@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管理者ダッシュボード - ロケットナウ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", "Noto Sans JP", sans-serif;
+        background-color: #f8f9fa;
+      }
+    </style>
+  </head>
+  <body class="antialiased text-gray-800">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div class="container mx-auto px-4 py-4 max-w-7xl">
+        <div class="flex justify-between items-center">
+          <h1 class="text-3xl font-bold" style="color: #00449e">
+            📊 管理者ダッシュボード
+          </h1>
+          <div class="flex items-center space-x-4">
+            <button
+              id="btn-logout"
+              class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition"
+            >
+              ログアウト
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    
+    <main class="container mx-auto px-4 py-8 max-w-7xl">
+      <!-- 全体統計 -->
+      <section class="mb-8 bg-white p-6 rounded-lg shadow-xl">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">全体統計</h2>
+        <div id="overall-stats" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <!-- 動的に生成 -->
+        </div>
+      </section>
+      
+      <!-- パートナー一覧 -->
+      <section class="mb-8 bg-white p-6 rounded-lg shadow-xl">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">パートナー一覧</h2>
+        <div class="mb-4">
+          <input
+            type="text"
+            id="search-partner"
+            placeholder="パートナーIDで検索..."
+            class="w-full md:w-1/3 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div id="partners-list" class="space-y-4">
+          <!-- 動的に生成 -->
+        </div>
+      </section>
+    </main>
+    
+    <script>
+      // 管理者チェック
+      const isAdmin = sessionStorage.getItem("isAdmin") === "true";
+      if (!isAdmin) {
+        window.location.href = "login.html";
+      }
+      
+      // ログアウト
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        sessionStorage.removeItem("currentPartnerId");
+        sessionStorage.removeItem("isAdmin");
+        window.location.href = "login.html";
+      });
+      
+      // 全パートナーのデータを取得
+      function getAllPartnersData() {
+        const partners = [];
+        const keys = Object.keys(localStorage);
+        
+        // パートナーIDを抽出（partner_XXX_* の形式から）
+        const partnerIds = new Set();
+        keys.forEach(key => {
+          const match = key.match(/^partner_([^_]+)_/);
+          if (match) {
+            partnerIds.add(match[1]);
+          }
+        });
+        
+        // 各パートナーのデータを集計
+        partnerIds.forEach(partnerId => {
+          const reports = JSON.parse(localStorage.getItem(`partner_${partnerId}_dailyReports`) || "[]");
+          const strategies = JSON.parse(localStorage.getItem(`partner_${partnerId}_savedStrategies`) || "[]");
+          
+          // 今月のレポートを集計
+          const now = new Date();
+          const currentMonth = now.getMonth();
+          const currentYear = now.getFullYear();
+          
+          const monthlyReports = reports.filter(r => {
+            const reportDate = new Date(r.date);
+            return reportDate.getMonth() === currentMonth && reportDate.getFullYear() === currentYear;
+          });
+          
+          const totals = monthlyReports.reduce((acc, r) => {
+            acc.visits += parseInt(r.visits) || 0;
+            acc.contacts += parseInt(r.contacts) || 0;
+            acc.toss += parseInt(r.toss) || 0;
+            acc.negotiations += parseInt(r.negotiations) || 0;
+            acc.contracts += parseInt(r.contracts) || 0;
+            acc.revenue += parseInt(r.revenue) || 0;
+            return acc;
+          }, { visits: 0, contacts: 0, toss: 0, negotiations: 0, contracts: 0, revenue: 0 });
+          
+          partners.push({
+            id: partnerId,
+            reports: reports.length,
+            monthlyReports: monthlyReports.length,
+            strategies: strategies.length,
+            totals: totals,
+            lastActivity: reports.length > 0 ? reports[reports.length - 1].createdAt : null,
+          });
+        });
+        
+        return partners;
+      }
+      
+      // 全体統計を表示
+      function displayOverallStats(partners) {
+        const totalPartners = partners.length;
+        const totalReports = partners.reduce((sum, p) => sum + p.reports, 0);
+        const totalMonthlyReports = partners.reduce((sum, p) => sum + p.monthlyReports, 0);
+        const totalRevenue = partners.reduce((sum, p) => sum + p.totals.revenue, 0);
+        const totalContracts = partners.reduce((sum, p) => sum + p.totals.contracts, 0);
+        
+        document.getElementById("overall-stats").innerHTML = `
+          <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
+            <h3 class="text-sm font-semibold text-gray-600 mb-1">登録パートナー数</h3>
+            <p class="text-3xl font-bold text-blue-600">${totalPartners}</p>
+          </div>
+          <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-600">
+            <h3 class="text-sm font-semibold text-gray-600 mb-1">今月の日報数</h3>
+            <p class="text-3xl font-bold text-green-600">${totalMonthlyReports}</p>
+          </div>
+          <div class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-600">
+            <h3 class="text-sm font-semibold text-gray-600 mb-1">今月の総収益</h3>
+            <p class="text-3xl font-bold text-purple-600">¥${totalRevenue.toLocaleString()}</p>
+          </div>
+          <div class="bg-orange-50 p-4 rounded-lg border-l-4 border-orange-600">
+            <h3 class="text-sm font-semibold text-gray-600 mb-1">今月の総成約数</h3>
+            <p class="text-3xl font-bold text-orange-600">${totalContracts}件</p>
+          </div>
+        `;
+      }
+      
+      // パートナー一覧を表示
+      function displayPartners(partners, searchTerm = "") {
+        const filtered = searchTerm
+          ? partners.filter(p => p.id.toLowerCase().includes(searchTerm.toLowerCase()))
+          : partners;
+        
+        if (filtered.length === 0) {
+          document.getElementById("partners-list").innerHTML = `
+            <p class="text-center text-gray-500 py-8">パートナーが見つかりませんでした</p>
+          `;
+          return;
+        }
+        
+        document.getElementById("partners-list").innerHTML = filtered
+          .map(partner => {
+            const lastActivity = partner.lastActivity
+              ? new Date(partner.lastActivity).toLocaleString("ja-JP")
+              : "なし";
+            
+            return `
+              <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 hover:shadow-md transition">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <h3 class="text-xl font-bold text-gray-800">パートナーID: ${partner.id}</h3>
+                    <p class="text-sm text-gray-500 mt-1">最終活動: ${lastActivity}</p>
+                  </div>
+                  <button
+                    onclick="viewPartnerDetail('${partner.id}')"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm"
+                  >
+                    詳細を見る
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                  <div>
+                    <p class="text-xs text-gray-500">今月の訪問店舗数</p>
+                    <p class="text-lg font-bold text-gray-800">${partner.totals.visits}</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-500">今月のキーマン接触数</p>
+                    <p class="text-lg font-bold text-gray-800">${partner.totals.contacts}</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-500">今月の成約件数</p>
+                    <p class="text-lg font-bold text-gray-800">${partner.totals.contracts}</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-500">今月の収益</p>
+                    <p class="text-lg font-bold text-gray-800">¥${partner.totals.revenue.toLocaleString()}</p>
+                  </div>
+                </div>
+                <div class="mt-3 text-sm text-gray-500">
+                  <span>総日報数: ${partner.reports}件</span>
+                  <span class="ml-4">保存戦略数: ${partner.strategies}件</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+      
+      // パートナー詳細を表示（別ページまたはモーダル）
+      window.viewPartnerDetail = function(partnerId) {
+        sessionStorage.setItem("viewPartnerId", partnerId);
+        window.open(`index.html?view=${partnerId}`, "_blank");
+      };
+      
+      // 検索機能
+      document.getElementById("search-partner").addEventListener("input", (e) => {
+        const partners = getAllPartnersData();
+        displayPartners(partners, e.target.value);
+      });
+      
+      // 初期表示
+      document.addEventListener("DOMContentLoaded", () => {
+        const partners = getAllPartnersData();
+        displayOverallStats(partners);
+        displayPartners(partners);
+      });
+    </script>
+  </body>
+</html>
+
